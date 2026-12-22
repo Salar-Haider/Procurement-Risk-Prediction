@@ -1,0 +1,22 @@
+services:
+  postgres:
+    image: postgres:16
+    restart: "no"
+    environment:
+      POSTGRES_DB: prp_enterprise
+      POSTGRES_USER: prp_owner
+      POSTGRES_PASSWORD: ${PRP_DB_OWNER_PASSWORD:?Generated local owner secret required}
+      PRP_RUNTIME_PASSWORD: ${PRP_DB_RUNTIME_PASSWORD:?Generated local runtime secret required}
+      POSTGRES_INITDB_ARGS: "--auth-host=scram-sha-256"
+    ports:
+      - "127.0.0.1:55432:5432"
+    volumes:
+      - prp_enterprise_pgdata:/var/lib/postgresql/data
+      - ./scripts/phase6/init-db.sh:/docker-entrypoint-initdb.d/10-prp-runtime.sh:ro
+    healthcheck:
+      test: ["CMD", "pg_isready", "-h", "127.0.0.1", "-U", "prp_owner", "-d", "prp_enterprise"]
+      interval: 3s
+      timeout: 3s
+      retries: 30
+volumes:
+  prp_enterprise_pgdata:

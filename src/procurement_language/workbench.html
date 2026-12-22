@@ -1,0 +1,52 @@
+<!doctype html><html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>PRP | Language workbench</title>
+<style>
+:root{color-scheme:light;--nav:#102a43;--accent:#087e83;--ink:#152d40;--muted:#64788a;--border:#dce5eb}
+*{box-sizing:border-box}body{margin:0;background:#f2f6f8;font:15px/1.5 system-ui,sans-serif;color:var(--ink)}
+header{background:var(--nav);color:white;padding:24px max(5vw,24px)}header h1{font-size:25px;margin:0}header p{margin:5px 0;color:#b8d1df}
+main{max-width:1160px;margin:20px auto 60px;padding:0 16px;display:grid;gap:16px}
+section{background:white;border:1px solid var(--border);border-radius:13px;padding:20px;box-shadow:0 4px 12px #102a4309}
+h2{font-size:19px;margin:0 0 12px}p{margin:7px 0}label{display:block;font-weight:600;font-size:13px}
+input,select,textarea,button{font:inherit}input:not([type=checkbox]),select,textarea{width:100%;border:1px solid #b6c9d4;padding:10px;border-radius:7px;background:white;color:var(--ink)}
+textarea{min-height:110px;resize:vertical}button{background:var(--accent);border:0;color:white;border-radius:7px;padding:10px 16px;font-weight:700;cursor:pointer}button:disabled{opacity:.5;cursor:not-allowed}
+.secondary{background:#e5edf1;color:var(--ink)}.row{display:flex;gap:10px;align-items:end;flex-wrap:wrap}.row>label{flex:1;min-width:130px}
+.grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(235px,1fr));gap:14px}.hint{font-size:12px;color:var(--muted);font-weight:400;min-height:19px;overflow-wrap:anywhere}
+small{color:var(--muted)}.note{background:#eef7f7;border-left:3px solid var(--accent);padding:10px 12px;border-radius:4px}.warning{color:#9a4700}
+pre{white-space:pre-wrap;overflow-wrap:anywhere;font:14px/1.65 system-ui;margin:0}.actions{display:flex;gap:10px;margin:12px 0;flex-wrap:wrap}
+#msg{padding:12px;border:1px solid var(--border);border-radius:8px;background:#fff;min-height:46px}
+</style></head><body>
+<header><h1>Procurement intelligence / Language workbench</h1><p>Local Phase 7 pilot · Human-reviewed receipt evidence · Existing ML scoring</p></header>
+<main><div id="msg" role="status">Sign in using your existing Phase 6 organization and account.</div>
+<section><h2>1. Access</h2><div class="row"><label>Organization<input id="org" autocomplete="organization"></label><label>Username<input id="user" autocomplete="username"></label><label>Password<input id="password" type="password" autocomplete="current-password"></label><button id="login">Sign in</button><button id="logout" class="secondary">Sign out</button></div></section>
+<section><h2>2. Select a purchase order</h2><div class="row"><label>Existing order<select id="order"><option value="">Choose order</option></select></label><button id="refresh" class="secondary">Refresh orders</button></div><p id="cutoff" class="hint"></p><small>Register new suppliers and orders using the existing Phase 6 endpoints. The workbench shows the first 100 orders.</small></section>
+<section><h2>3. Enter information in natural language (optional)</h2><label>Verified strictly prior history<textarea id="narrative" maxlength="2500" placeholder="Prior orders: 45; prior receipts 90: 40; prior mean days 90: 18; prior late30 rate 90: 25%; ..."></textarea></label><p class="hint">No personal identifiers or secrets. Local Ollama may be unavailable; the parser remains usable. Do not use current-order outcomes.</p><div class="actions"><button id="extract">Extract draft</button><button id="clear" class="secondary">Clear form</button></div><pre id="questions"></pre></section>
+<section><h2>4. Review and edit the structured profile</h2><p class="note">The ML model accepts only the 12 registered fields. Use exact ERP category codes. Use decimals such as 0.25 for 25%; unknown nullable fields require an explicit “null”.</p><div class="grid" id="fields"></div>
+<p><label><input id="attest" type="checkbox"> I reviewed these values against verified strictly prior source history, excluding same-day events and the current order, and confirm the selected cutoff.</label></p>
+<div class="actions"><button id="validate" class="secondary">Validate form</button><button id="predict">Create ML assessment</button></div></section>
+<section><h2>5. Assessment report</h2><div class="row"><label>Presentation<select id="style"><option>executive</option><option>concise</option><option>technical</option></select></label><button id="summary" class="secondary">Refresh report</button></div><p id="reportSource" class="hint"></p><pre id="report">No assessment created.</pre></section>
+</main><script>
+"use strict";
+const $=id=>document.getElementById(id);
+const specs=[["prior_orders","Prior orders"],["prior_receipts_90","Prior qualifying receipts within 90 days"],["prior_mean_days_90","Prior mean receipt days"],["prior_late30_rate_90","Prior after-30 receipt rate"],["prior_late60_rate_90","Prior after-60 receipt rate"],["workflow","Workflow"],["spend_area","Spend area"],["sub_spend_area","Sub spend area"],["document_type","Document type"],["item_type","Item type"],["document_category","Document category"],["gr_based_invoice","GR-based invoice"]];
+let token="",orders=[],assessment="",busy=false;
+for(const [key,label] of specs){const wrap=document.createElement("label");wrap.textContent=label;const input=document.createElement("input");input.id=key;input.autocomplete="off";input.addEventListener("input",()=>{$("attest").checked=false;$(key+"_hint").textContent="Edited — review source";});const hint=document.createElement("div");hint.id=key+"_hint";hint.className="hint";wrap.append(input,hint);$("fields").append(wrap);}
+function msg(text){$("msg").textContent=text}
+async function api(path,body){const res=await fetch("/api/v1"+path,{method:body===undefined?"GET":"POST",headers:{"Content-Type":"application/json",...(token?{Authorization:"Bearer "+token}:{})},...(body===undefined?{}:{body:JSON.stringify(body)})});const data=res.status===204?null:await res.json();if(!res.ok)throw new Error("HTTP "+res.status+" — "+(typeof data.detail==="string"?data.detail:"Request failed"));return data}
+function clear(){for(const [key] of specs){$(key).value="";$(key+"_hint").textContent=""}$("attest").checked=false;$("questions").textContent="";$("report").textContent="No assessment created.";$("reportSource").textContent="";assessment=""}
+function reset(){token="";orders=[];clear();$("narrative").value="";$("password").value="";$("order").replaceChildren(new Option("Choose order",""));$("cutoff").textContent=""}
+async function loadOrders(){orders=await api("/orders?limit=100");$("order").replaceChildren(new Option("Choose order",""));for(const o of orders)$("order").append(new Option(o.reference+" — "+o.decision_date,o.id));$("attest").checked=false;$("cutoff").textContent=""}
+function selected(){const o=orders.find(x=>x.id===$("order").value);if(!o)throw new Error("Select an existing order");return o}
+function payload(){const o=selected();if(!$("attest").checked)throw new Error("Review and explicitly attest the profile first");const profile={};specs.forEach(([k],i)=>{const s=$(k).value.trim();if(!s)throw new Error("Enter or explicitly mark null: "+k);if(s.toLowerCase()==="null"){if(i<2)throw new Error("A count cannot be null");profile[k]=null;}else if(i<5){if(!/^(?:[0-9]+(?:\.[0-9]+)?|\.[0-9]+)$/.test(s))throw new Error("Use a decimal number: "+k);profile[k]=Number(s);}else profile[k]=s;});return {order_id:o.id,history_cutoff_date:o.decision_date,source_attested:true,profile};}
+async function render(){if(!assessment)throw new Error("Create an assessment first");const r=await api("/language/assessments/"+assessment+"/summary",{style:$("style").value});$("reportSource").textContent="Presentation: "+r.report_source+" / "+r.language_status;$("report").textContent=r.report_text}
+function button(id,fn){$(id).addEventListener("click",async()=>{if(busy)return;busy=true;for(const b of document.querySelectorAll("button"))b.disabled=true;try{await fn()}catch(e){msg(e.message)}finally{busy=false;for(const b of document.querySelectorAll("button"))b.disabled=false}})}
+button("login",async()=>{resetPrior();try{const r=await api("/auth/login",{organization:$("org").value,username:$("user").value,password:$("password").value});token=r.access_token;await loadOrders();msg("Signed in. Select an order.");}finally{$("password").value=""}});
+function resetPrior(){token="";orders=[];clear();$("narrative").value="";$("order").replaceChildren(new Option("Choose order",""));$("cutoff").textContent=""}
+button("logout",async()=>{try{if(token)await api("/auth/logout",{})}finally{reset();msg("Signed out; local draft cleared.")}});
+button("refresh",async()=>{await loadOrders();msg("Orders loaded.")});
+$("order").addEventListener("change",()=>{$("attest").checked=false;assessment="";$("report").textContent="No assessment created.";$("reportSource").textContent="";const o=orders.find(x=>x.id===$("order").value);$("cutoff").textContent=o?"Verified order cutoff: "+o.decision_date:""});
+button("extract",async()=>{const o=selected();msg("Extracting draft…");const r=await api("/language/extract",{narrative:$("narrative").value,order_id:o.id});clear();for(const [k] of specs){const f=r.fields[k];$(k).value=f.status==="provided"?(f.value===null?"null":String(f.value)):"";$(k+"_hint").textContent=f.status+" • "+f.evidence.map(e=>e.quote).join(" | ")}$("questions").textContent=[...r.issues,...r.questions].join("\n");msg("Draft ready ("+r.language_status+"). Verify every field and edit as needed.");});
+button("clear",async()=>{clear();msg("Form cleared.")});
+button("validate",async()=>{await api("/language/review",payload());msg("Form validated. No assessment created.")});
+button("predict",async()=>{const p=payload();await api("/language/review",p);const a=await api("/assessments",p);assessment=a.id;msg("ML assessment saved. Preparing report…");await render();msg("ML assessment saved; report generated.")});
+button("summary",async()=>{await render();msg("Report refreshed.")});
+</script></body></html>

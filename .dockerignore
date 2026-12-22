@@ -1,0 +1,15 @@
+**
+!Dockerfile.release
+!requirements-release.txt
+!requirements-enterprise.txt
+!requirements-ui.txt
+!src/
+!src/**
+!migrations/
+!migrations/**
+!alembic-enterprise.ini
+!web/
+!web/dist/
+!web/dist/**
+**/__pycache__
+**/*.pyc

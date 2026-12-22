@@ -1,0 +1,70 @@
+name: prp_phase9_staging
+x-app: &app
+  image: prp-release:0.9.0
+  build:
+    context: .
+    dockerfile: Dockerfile.release
+  read_only: true
+  tmpfs:
+    - /tmp:size=256m,mode=1777
+  security_opt:
+    - no-new-privileges:true
+  cap_drop: [ALL]
+  networks: [private]
+services:
+  postgres:
+    image: postgres:16
+    restart: "no"
+    environment:
+      POSTGRES_DB: prp_enterprise
+      POSTGRES_USER: prp_owner
+      POSTGRES_PASSWORD: ${PRP_STAGING_OWNER_PASSWORD:?Create staging secrets first}
+      PRP_RUNTIME_PASSWORD: ${PRP_STAGING_RUNTIME_PASSWORD:?Create staging secrets first}
+      POSTGRES_INITDB_ARGS: "--auth-host=scram-sha-256"
+    volumes:
+      - staging_pgdata:/var/lib/postgresql/data
+      - ./scripts/phase6/init-db.sh:/docker-entrypoint-initdb.d/10-prp-runtime.sh:ro
+    networks: [private]
+    healthcheck:
+      test: ["CMD", "pg_isready", "-h", "127.0.0.1", "-U", "prp_owner", "-d", "prp_enterprise"]
+      interval: 3s
+      timeout: 3s
+      retries: 30
+  migrate:
+    <<: *app
+    environment:
+      PRP_MIGRATION_DATABASE_URL: postgresql+psycopg://prp_owner:${PRP_STAGING_OWNER_PASSWORD}@postgres:5432/prp_enterprise
+    depends_on:
+      postgres: {condition: service_healthy}
+    command: ["python","-m","alembic","-c","alembic-enterprise.ini","upgrade","head"]
+  api:
+    <<: *app
+    environment:
+      PRP_DATABASE_URL: postgresql+psycopg://prp_runtime:${PRP_STAGING_RUNTIME_PASSWORD}@postgres:5432/prp_enterprise
+      PRP_DATA_ROOT: /model-data
+      PRP_MODEL_RUN: ${PRP_MODEL_RUN:?Set model run}
+      PRP_TRUST_LOCAL_MODEL: "1"
+      PRP_THREADS: "2"
+      PRP_LANGUAGE_ENABLED: "0"
+    volumes:
+      - type: bind
+        source: ${PRP_DATA_ROOT:?Set local data root}/data/processed/receipt_models/${PRP_MODEL_RUN:?Set model run}
+        target: /model-data/data/processed/receipt_models/${PRP_MODEL_RUN:?Set model run}
+        read_only: true
+        bind:
+          create_host_path: false
+    ports:
+      - "127.0.0.1:8081:8080"
+    depends_on:
+      migrate: {condition: service_completed_successfully}
+    healthcheck:
+      test: ["CMD","python","-c","import urllib.request; urllib.request.urlopen('http://127.0.0.1:8080/health/ready',timeout=5).close()"]
+      interval: 10s
+      timeout: 8s
+      retries: 30
+      start_period: 90s
+volumes:
+  staging_pgdata:
+networks:
+  private:
+    driver: bridge

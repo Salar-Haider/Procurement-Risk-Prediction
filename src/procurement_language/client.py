@@ -1,5 +1,6 @@
 """Bounded, local-only Ollama adapter. No prompt logging, tools or cloud endpoints."""
 import json
+import os
 import re
 import threading
 import time
@@ -44,7 +45,7 @@ class Ollama:
         self.gate = threading.BoundedSemaphore(1)
 
     def _get_json(self, method, path, payload=None):
-        with httpx.Client(base_url=BASE, trust_env=False, follow_redirects=False,
+        with httpx.Client(base_url="http://ollama:11434" if os.environ.get("PRP_OLLAMA_CONTAINER")=="1" else BASE, trust_env=False, follow_redirects=False,
                           timeout=httpx.Timeout(self.timeout, connect=3), transport=self.transport) as client:
             with client.stream(method, path, json=payload) as response:
                 response.raise_for_status()

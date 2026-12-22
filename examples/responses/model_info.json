@@ -1,0 +1,11 @@
+{
+  "method": "GET",
+  "path": "/model-info",
+  "status_code": 200,
+  "response": {
+    "model": "RandomForestClassifier",
+    "framework": "Scikit-learn",
+    "dataset_type": "synthetic_demo_data",
+    "target": "high_risk"
+  }
+}

@@ -1,7 +1,7 @@
 """Validated request and response models for the FastAPI service."""
 from typing import Literal
 
-from pydantic import BaseModel, ConfigDict, Field
+from pydantic import BaseModel, ConfigDict, Field, model_validator
 
 
 class PurchaseOrderInput(BaseModel):
@@ -23,6 +23,12 @@ class PurchaseOrderInput(BaseModel):
     payment_terms: Literal["advance", "net_30", "net_60"]
     penalty_clause: bool
     single_source: bool
+
+    @model_validator(mode="after")
+    def validate_order_history(self):
+        if self.previous_late_orders > self.orders_last_12_months:
+            raise ValueError("previous_late_orders must not exceed orders_last_12_months")
+        return self
 
 
 class WhatIfScenario(BaseModel):

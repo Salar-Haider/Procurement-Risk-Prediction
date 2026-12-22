@@ -1,0 +1,24 @@
+{
+  "method": "POST",
+  "path": "/predict",
+  "status_code": 503,
+  "response": {
+    "detail": "Model is not trained yet. Run: python -m src.generate_data && python -m src.train_model"
+  },
+  "request": {
+    "supplier_category": "electronics",
+    "supplier_on_time_rate": 0.72,
+    "quality_acceptance_rate": 0.91,
+    "previous_late_orders": 7,
+    "average_delay_days": 6.5,
+    "orders_last_12_months": 30,
+    "required_lead_time_days": 18,
+    "supplier_average_lead_time_days": 35,
+    "order_value_usd": 42000,
+    "quantity": 250,
+    "contract_type": "fixed_price",
+    "payment_terms": "net_30",
+    "penalty_clause": false,
+    "single_source": true
+  }
+}

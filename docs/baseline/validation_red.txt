@@ -1,0 +1,70 @@
+FF.............F.F....                                                   [100%]
+=================================== FAILURES ===================================
+_______________ test_late_orders_cannot_exceed_history[/predict] _______________
+
+client = <starlette.testclient.TestClient object at 0x7fde4510f0e0>
+order = {'average_delay_days': 6.5, 'contract_type': 'fixed_price', 'order_value_usd': 42000, 'orders_last_12_months': 30, ...}
+path = '/predict'
+
+    @pytest.mark.parametrize("path", ["/predict", "/predict/what-if"])
+    def test_late_orders_cannot_exceed_history(client, order, path):
+        order["previous_late_orders"] = order["orders_last_12_months"] + 1
+        body = order if path == "/predict" else {"purchase_order": order, "scenario": {}}
+        response = client.post(path, json=body)
+>       assert response.status_code == 422
+E       assert 200 == 422
+E        +  where 200 = <Response [200 OK]>.status_code
+
+tests/test_phase1_contract.py:30: AssertionError
+___________ test_late_orders_cannot_exceed_history[/predict/what-if] ___________
+
+client = <starlette.testclient.TestClient object at 0x7fde06df7f80>
+order = {'average_delay_days': 6.5, 'contract_type': 'fixed_price', 'order_value_usd': 42000, 'orders_last_12_months': 30, ...}
+path = '/predict/what-if'
+
+    @pytest.mark.parametrize("path", ["/predict", "/predict/what-if"])
+    def test_late_orders_cannot_exceed_history(client, order, path):
+        order["previous_late_orders"] = order["orders_last_12_months"] + 1
+        body = order if path == "/predict" else {"purchase_order": order, "scenario": {}}
+        response = client.post(path, json=body)
+>       assert response.status_code == 422
+E       assert 200 == 422
+E        +  where 200 = <Response [200 OK]>.status_code
+
+tests/test_phase1_contract.py:30: AssertionError
+__________ test_missing_configured_model_keeps_health_and_returns_503 __________
+
+monkeypatch = <_pytest.monkeypatch.MonkeyPatch object at 0x7fde06842060>
+tmp_path = PosixPath('/tmp/pytest-of-agent/pytest-0/test_missing_configured_model_0')
+order = {'average_delay_days': 6.5, 'contract_type': 'fixed_price', 'order_value_usd': 42000, 'orders_last_12_months': 30, ...}
+
+    def test_missing_configured_model_keeps_health_and_returns_503(monkeypatch, tmp_path, order):
+        missing = tmp_path / "missing.joblib"
+        monkeypatch.setenv("PROCUREMENT_DEMO_MODEL_PATH", str(missing))
+        with TestClient(app) as test_client:
+            assert test_client.get("/health").status_code == 200
+>           assert test_client.get("/model-info").status_code == 503
+E           AssertionError: assert 200 == 503
+E            +  where 200 = <Response [200 OK]>.status_code
+E            +    where <Response [200 OK]> = get('/model-info')
+E            +      where get = <starlette.testclient.TestClient object at 0x7fde06843f50>.get
+
+tests/test_phase1_contract.py:67: AssertionError
+___________________ test_predictions_carry_synthetic_notice ____________________
+
+client = <starlette.testclient.TestClient object at 0x7fde0686fd40>
+order = {'average_delay_days': 6.5, 'contract_type': 'fixed_price', 'order_value_usd': 42000, 'orders_last_12_months': 30, ...}
+
+    def test_predictions_carry_synthetic_notice(client, order):
+        prediction = client.post("/predict", json=order).json()
+>       assert prediction["dataset_type"] == "synthetic_demo_data"
+               ^^^^^^^^^^^^^^^^^^^^^^^^^^
+E       KeyError: 'dataset_type'
+
+tests/test_phase1_contract.py:80: KeyError
+=========================== short test summary info ============================
+FAILED tests/test_phase1_contract.py::test_late_orders_cannot_exceed_history[/predict]
+FAILED tests/test_phase1_contract.py::test_late_orders_cannot_exceed_history[/predict/what-if]
+FAILED tests/test_phase1_contract.py::test_missing_configured_model_keeps_health_and_returns_503
+FAILED tests/test_phase1_contract.py::test_predictions_carry_synthetic_notice
+4 failed, 18 passed, 97 warnings in 4.05s

@@ -1,0 +1,8 @@
+{
+  "method": "GET",
+  "path": "/model-info",
+  "status_code": 503,
+  "response": {
+    "detail": "Model is not trained yet. Run: python -m src.generate_data && python -m src.train_model"
+  }
+}

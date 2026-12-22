@@ -1,0 +1,6 @@
+Saved 5,000 synthetic purchase orders to: /workspace/scratch/04dd3e0042aa/original/procurement-risk-prediction/data/synthetic/procurement_orders.csv
+High-risk share: 26.7%
+
+real	0m0.986s
+user	0m1.643s
+sys	0m0.184s

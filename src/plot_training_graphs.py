@@ -16,7 +16,7 @@ import numpy as np
 import pandas as pd
 
 ROOT = Path(__file__).resolve().parents[1]
-ARTIFACTS_DIR = ROOT / "artifacts"
+ARTIFACTS_DIR = ROOT / "artifacts" / "synthetic"
 HISTORY_FILE = ARTIFACTS_DIR / "training_history.csv"
 TRAINING_DATA_FILE = ARTIFACTS_DIR / "training_data.joblib"
 MODEL_FILE = ARTIFACTS_DIR / "risk_model.joblib"

@@ -1,0 +1,2 @@
+# Phase 2 data pipeline. Keep Phase 1 requirements installed.
+duckdb==1.4.2

@@ -1,6 +1,7 @@
 """Prediction and simple decision-support logic."""
 from __future__ import annotations
 
+import os
 from pathlib import Path
 from typing import Any
 
@@ -8,11 +9,14 @@ import joblib
 import pandas as pd
 
 ROOT = Path(__file__).resolve().parents[1]
-MODEL_FILE = ROOT / "artifacts" / "risk_model.joblib"
+MODEL_FILE = ROOT / "artifacts" / "synthetic" / "risk_model.joblib"
 
 
 class RiskEngine:
-    def __init__(self, model_path: Path = MODEL_FILE) -> None:
+    def __init__(self, model_path: Path | None = None) -> None:
+        if model_path is None:
+            configured = os.getenv("PROCUREMENT_DEMO_MODEL_PATH")
+            model_path = Path(configured) if configured else MODEL_FILE
         if not model_path.exists():
             raise FileNotFoundError(
                 f"Trained model not found at {model_path}. Run: python -m src.train_model"
@@ -89,12 +93,18 @@ class RiskEngine:
         score = round(probability * 100, 1)
         factors = self._risk_factors(order)
         return {
+            "dataset_type": self.dataset_type,
             "risk_score": score,
             "risk_level": self._risk_level(score),
             "risk_probability": round(probability, 4),
             "risk_factors": factors,
             "recommendations": self._recommendations(factors),
-            "notice": "Risk score is a model estimate, not a guarantee that an adverse event will or will not occur.",
+            "notice": (
+                "Synthetic demo model: not validated on real procurement data. "
+                "Risk score is a model estimate, not a guarantee."
+                if self.dataset_type == "synthetic_demo_data"
+                else "Risk score is a model estimate, not a guarantee."
+            ),
         }
 
     def what_if(self, order: dict[str, Any], scenario: dict[str, Any]) -> dict[str, Any]:

@@ -1,0 +1,62 @@
+Model training completed.
+{
+  "dataset_type": "synthetic_demo_data",
+  "rows": 5000,
+  "training_rows": 3250,
+  "validation_rows": 750,
+  "test_rows": 1000,
+  "high_risk_share": 0.2668,
+  "accuracy": 0.675,
+  "precision": 0.3926,
+  "recall": 0.397,
+  "f1_score": 0.3948,
+  "roc_auc": 0.6265,
+  "confusion_matrix": [
+    [
+      569,
+      164
+    ],
+    [
+      161,
+      106
+    ]
+  ],
+  "features": [
+    "supplier_on_time_rate",
+    "quality_acceptance_rate",
+    "previous_late_orders",
+    "average_delay_days",
+    "orders_last_12_months",
+    "required_lead_time_days",
+    "supplier_average_lead_time_days",
+    "order_value_usd",
+    "quantity",
+    "penalty_clause",
+    "single_source",
+    "supplier_category",
+    "contract_type",
+    "payment_terms"
+  ],
+  "target": "high_risk",
+  "random_state": 42,
+  "training_history_file": "artifacts/synthetic/training_history.csv",
+  "graphs_generated": true
+}
+Model saved to: /tmp/procurement-phase1-fresh/artifacts/synthetic/risk_model.joblib
+Actual training history saved to: /tmp/procurement-phase1-fresh/artifacts/synthetic/training_history.csv
+Generated 7 training-data graphs in: /tmp/procurement-phase1-fresh/artifacts/synthetic/plots
+  - artifacts/synthetic/plots/training_accuracy.png
+  - artifacts/synthetic/plots/training_roc_auc.png
+  - artifacts/synthetic/plots/training_log_loss.png
+  - artifacts/synthetic/plots/training_class_distribution.png
+  - artifacts/synthetic/plots/training_feature_distributions.png
+  - artifacts/synthetic/plots/training_feature_importance.png
+  - artifacts/synthetic/plots/training_prediction_probabilities.png
+Training graphs saved:
+  - artifacts/synthetic/plots/training_accuracy.png
+  - artifacts/synthetic/plots/training_roc_auc.png
+  - artifacts/synthetic/plots/training_log_loss.png
+  - artifacts/synthetic/plots/training_class_distribution.png
+  - artifacts/synthetic/plots/training_feature_distributions.png
+  - artifacts/synthetic/plots/training_feature_importance.png
+  - artifacts/synthetic/plots/training_prediction_probabilities.png

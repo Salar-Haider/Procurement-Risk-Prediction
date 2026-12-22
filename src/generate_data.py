@@ -8,7 +8,7 @@ import numpy as np
 import pandas as pd
 
 ROOT = Path(__file__).resolve().parents[1]
-OUTPUT_FILE = ROOT / "data" / "procurement_orders.csv"
+OUTPUT_FILE = ROOT / "data" / "synthetic" / "procurement_orders.csv"
 
 RANDOM_SEED = 42
 N_SUPPLIERS = 100

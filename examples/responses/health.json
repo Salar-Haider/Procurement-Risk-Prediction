@@ -1,0 +1,9 @@
+{
+  "method": "GET",
+  "path": "/health",
+  "status_code": 200,
+  "response": {
+    "status": "ok",
+    "service": "procurement-risk-prediction"
+  }
+}

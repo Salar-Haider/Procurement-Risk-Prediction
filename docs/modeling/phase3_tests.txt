@@ -1,0 +1,4 @@
+Full development suite: 54 passed in 11.35s.
+711 UserWarnings from existing tests/test_phase1_contract.py (scikit-learn joblib configuration propagation); no test failures.
+New Phase 3 targeted suite: 5 passed in 3.05s, no warnings.
+DuckDB 1.4.2, Python 3.12 development environment. Real Windows model-data run pending.

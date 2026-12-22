@@ -1,0 +1,79 @@
+{
+  "dataset_type": "synthetic_demo_data",
+  "rows": 5000,
+  "training_rows": 3250,
+  "validation_rows": 750,
+  "test_rows": 1000,
+  "high_risk_share": 0.2668,
+  "accuracy": 0.675,
+  "precision": 0.3926,
+  "recall": 0.397,
+  "f1_score": 0.3948,
+  "roc_auc": 0.6265,
+  "confusion_matrix": [
+    [
+      569,
+      164
+    ],
+    [
+      161,
+      106
+    ]
+  ],
+  "classification_report": {
+    "0": {
+      "precision": 0.7794520547945205,
+      "recall": 0.7762619372442019,
+      "f1-score": 0.7778537252221462,
+      "support": 733.0
+    },
+    "1": {
+      "precision": 0.3925925925925926,
+      "recall": 0.3970037453183521,
+      "f1-score": 0.3947858472998138,
+      "support": 267.0
+    },
+    "accuracy": 0.675,
+    "macro avg": {
+      "precision": 0.5860223236935566,
+      "recall": 0.586632841281277,
+      "f1-score": 0.58631978626098,
+      "support": 1000.0
+    },
+    "weighted avg": {
+      "precision": 0.6761605783866057,
+      "recall": 0.675,
+      "f1-score": 0.6755746018168833,
+      "support": 1000.0
+    }
+  },
+  "features": [
+    "supplier_on_time_rate",
+    "quality_acceptance_rate",
+    "previous_late_orders",
+    "average_delay_days",
+    "orders_last_12_months",
+    "required_lead_time_days",
+    "supplier_average_lead_time_days",
+    "order_value_usd",
+    "quantity",
+    "penalty_clause",
+    "single_source",
+    "supplier_category",
+    "contract_type",
+    "payment_terms"
+  ],
+  "target": "high_risk",
+  "random_state": 42,
+  "training_history_file": "artifacts/synthetic/training_history.csv",
+  "graphs_generated": true,
+  "plots": [
+    "artifacts/synthetic/plots/training_accuracy.png",
+    "artifacts/synthetic/plots/training_roc_auc.png",
+    "artifacts/synthetic/plots/training_log_loss.png",
+    "artifacts/synthetic/plots/training_class_distribution.png",
+    "artifacts/synthetic/plots/training_feature_distributions.png",
+    "artifacts/synthetic/plots/training_feature_importance.png",
+    "artifacts/synthetic/plots/training_prediction_probabilities.png"
+  ]
+}

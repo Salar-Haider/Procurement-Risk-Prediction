@@ -1,0 +1,1 @@
+49 passed in 10.19s; Python development environment, DuckDB 1.4.2; actual Windows eligibility run pending.

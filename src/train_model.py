@@ -29,11 +29,11 @@ from sklearn.preprocessing import OneHotEncoder
 from sklearn.utils.class_weight import compute_class_weight
 
 ROOT = Path(__file__).resolve().parents[1]
-DATA_FILE = ROOT / "data" / "procurement_orders.csv"
-MODEL_FILE = ROOT / "artifacts" / "risk_model.joblib"
-METRICS_FILE = ROOT / "artifacts" / "model_metrics.json"
-TRAINING_HISTORY_FILE = ROOT / "artifacts" / "training_history.csv"
-TRAINING_DATA_FILE = ROOT / "artifacts" / "training_data.joblib"
+DATA_FILE = ROOT / "data" / "synthetic" / "procurement_orders.csv"
+MODEL_FILE = ROOT / "artifacts" / "synthetic" / "risk_model.joblib"
+METRICS_FILE = ROOT / "artifacts" / "synthetic" / "model_metrics.json"
+TRAINING_HISTORY_FILE = ROOT / "artifacts" / "synthetic" / "training_history.csv"
+TRAINING_DATA_FILE = ROOT / "artifacts" / "synthetic" / "training_data.joblib"
 
 # Change this to False when you do not want PNG graphs generated automatically.
 # The model will still train and training_history.csv will still be saved.

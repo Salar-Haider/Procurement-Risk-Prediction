@@ -1,0 +1,64 @@
+{
+  "method": "POST",
+  "path": "/predict",
+  "status_code": 200,
+  "response": {
+    "dataset_type": "synthetic_demo_data",
+    "risk_score": 58.2,
+    "risk_level": "Medium",
+    "risk_probability": 0.5816,
+    "risk_factors": [
+      {
+        "factor": "Supplier delivery performance",
+        "detail": "Historical on-time delivery is below 80%."
+      },
+      {
+        "factor": "Supplier quality performance",
+        "detail": "The historical quality acceptance rate is below 95%."
+      },
+      {
+        "factor": "Historical delivery delays",
+        "detail": "The supplier has a relatively high average delivery delay."
+      },
+      {
+        "factor": "Previous late orders",
+        "detail": "The supplier has at least four late orders in its recorded history."
+      },
+      {
+        "factor": "Insufficient lead time",
+        "detail": "The required delivery window is shorter than the supplier's average lead time."
+      },
+      {
+        "factor": "No contract penalty clause",
+        "detail": "The contract does not specify a delivery or performance penalty clause."
+      },
+      {
+        "factor": "Single-source dependency",
+        "detail": "The purchase order depends on one supplier."
+      }
+    ],
+    "recommendations": [
+      "Review recent delivery performance and request a confirmed delivery schedule.",
+      "Consider extending the delivery window or splitting the order into smaller deliveries.",
+      "Consider an additional quality inspection or pre-dispatch sample approval.",
+      "Review whether the contract should include appropriate delivery and performance terms."
+    ],
+    "notice": "Synthetic demo model: not validated on real procurement data. Risk score is a model estimate, not a guarantee."
+  },
+  "request": {
+    "supplier_category": "electronics",
+    "supplier_on_time_rate": 0.72,
+    "quality_acceptance_rate": 0.91,
+    "previous_late_orders": 7,
+    "average_delay_days": 6.5,
+    "orders_last_12_months": 30,
+    "required_lead_time_days": 18,
+    "supplier_average_lead_time_days": 35,
+    "order_value_usd": 42000,
+    "quantity": 250,
+    "contract_type": "fixed_price",
+    "payment_terms": "net_30",
+    "penalty_clause": false,
+    "single_source": true
+  }
+}

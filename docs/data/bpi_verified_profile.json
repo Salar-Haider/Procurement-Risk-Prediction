@@ -1,0 +1,1334 @@
+{
+  "published_expected_counts": {
+    "events": 1595923,
+    "items": 251734,
+    "documents": 76349
+  },
+  "observed": {
+    "events": 1595923,
+    "items": 251734,
+    "documents": 76349,
+    "activity_types": 42,
+    "missing_case_id": 0,
+    "missing_event_id": 0,
+    "duplicate_event_ids": 0,
+    "unparsable_timestamps": 0,
+    "before_2018": 318,
+    "invalid_amounts": 0,
+    "negative_amounts": 0,
+    "earliest_timestamp": "1948-01-26 23:59:00",
+    "latest_timestamp": "2020-04-09 23:59:00"
+  },
+  "document_aggregation": {
+    "documents": 76349,
+    "items": 251734,
+    "events": 1595923.0
+  },
+  "case_quality": {
+    "items": 251734,
+    "inconsistent_case_attributes": 3289,
+    "missing_or_ambiguous_creation": 0,
+    "items_with_pre_2018_events": 264,
+    "item_with_events_before_creation": 51866,
+    "receipt_or_clear_before_creation": 0,
+    "multiple_goods_receipts": 12678,
+    "multiple_invoice_receipts": 9644,
+    "goods_receipt_reversal_cases": 2470,
+    "explicit_invoice_cancellation_cases": 6893,
+    "item_deletion_cases": 8839,
+    "receipt_without_observed_clear": 28086
+  },
+  "workflow_audit": [
+    {
+      "workflow": "3-way match, invoice before GR",
+      "gr_based_invoice": "false",
+      "goods_receipt_required": "true",
+      "items": 221010,
+      "first_invoice_before_first_gr": 16356,
+      "first_clear_before_first_gr": 89,
+      "invoice_with_no_observed_gr": 322
+    },
+    {
+      "workflow": "3-way match, invoice after GR",
+      "gr_based_invoice": "true",
+      "goods_receipt_required": "true",
+      "items": 15182,
+      "first_invoice_before_first_gr": 0,
+      "first_clear_before_first_gr": 0,
+      "invoice_with_no_observed_gr": 0
+    },
+    {
+      "workflow": "Consignment",
+      "gr_based_invoice": "false",
+      "goods_receipt_required": "true",
+      "items": 14498,
+      "first_invoice_before_first_gr": 0,
+      "first_clear_before_first_gr": 0,
+      "invoice_with_no_observed_gr": 0
+    },
+    {
+      "workflow": "2-way match",
+      "gr_based_invoice": "false",
+      "goods_receipt_required": "false",
+      "items": 1044,
+      "first_invoice_before_first_gr": 0,
+      "first_clear_before_first_gr": 0,
+      "invoice_with_no_observed_gr": 687
+    }
+  ],
+  "by_year_workflow_spend_area": [
+    {
+      "creation_year": 2018,
+      "workflow": "2-way match",
+      "spend_area": "CAPEX & SOCS",
+      "items": 24,
+      "invoice_cancellation_cases": 0,
+      "goods_receipt_reversal_cases": 0,
+      "multiple_goods_receipt_cases": 0,
+      "invoice_without_observed_clear": 8,
+      "first_invoice_before_first_goods_receipt": 0,
+      "invoice_goods_receipt_timestamp_ties": 0
+    },
+    {
+      "creation_year": 2018,
+      "workflow": "2-way match",
+      "spend_area": "Energy",
+      "items": 13,
+      "invoice_cancellation_cases": 1,
+      "goods_receipt_reversal_cases": 0,
+      "multiple_goods_receipt_cases": 0,
+      "invoice_without_observed_clear": 9,
+      "first_invoice_before_first_goods_receipt": 0,
+      "invoice_goods_receipt_timestamp_ties": 0
+    },
+    {
+      "creation_year": 2018,
+      "workflow": "2-way match",
+      "spend_area": "Enterprise Services",
+      "items": 56,
+      "invoice_cancellation_cases": 0,
+      "goods_receipt_reversal_cases": 0,
+      "multiple_goods_receipt_cases": 0,
+      "invoice_without_observed_clear": 11,
+      "first_invoice_before_first_goods_receipt": 0,
+      "invoice_goods_receipt_timestamp_ties": 0
+    },
+    {
+      "creation_year": 2018,
+      "workflow": "2-way match",
+      "spend_area": "Others",
+      "items": 224,
+      "invoice_cancellation_cases": 4,
+      "goods_receipt_reversal_cases": 0,
+      "multiple_goods_receipt_cases": 0,
+      "invoice_without_observed_clear": 188,
+      "first_invoice_before_first_goods_receipt": 0,
+      "invoice_goods_receipt_timestamp_ties": 0
+    },
+    {
+      "creation_year": 2018,
+      "workflow": "2-way match",
+      "spend_area": "Real Estate",
+      "items": 405,
+      "invoice_cancellation_cases": 4,
+      "goods_receipt_reversal_cases": 0,
+      "multiple_goods_receipt_cases": 0,
+      "invoice_without_observed_clear": 124,
+      "first_invoice_before_first_goods_receipt": 0,
+      "invoice_goods_receipt_timestamp_ties": 0
+    },
+    {
+      "creation_year": 2018,
+      "workflow": "2-way match",
+      "spend_area": "Sales",
+      "items": 6,
+      "invoice_cancellation_cases": 1,
+      "goods_receipt_reversal_cases": 0,
+      "multiple_goods_receipt_cases": 0,
+      "invoice_without_observed_clear": 0,
+      "first_invoice_before_first_goods_receipt": 0,
+      "invoice_goods_receipt_timestamp_ties": 0
+    },
+    {
+      "creation_year": 2018,
+      "workflow": "2-way match",
+      "spend_area": null,
+      "items": 1,
+      "invoice_cancellation_cases": 0,
+      "goods_receipt_reversal_cases": 0,
+      "multiple_goods_receipt_cases": 0,
+      "invoice_without_observed_clear": 0,
+      "first_invoice_before_first_goods_receipt": 0,
+      "invoice_goods_receipt_timestamp_ties": 0
+    },
+    {
+      "creation_year": 2018,
+      "workflow": "3-way match, invoice after GR",
+      "spend_area": "Additives",
+      "items": 351,
+      "invoice_cancellation_cases": 12,
+      "goods_receipt_reversal_cases": 4,
+      "multiple_goods_receipt_cases": 12,
+      "invoice_without_observed_clear": 45,
+      "first_invoice_before_first_goods_receipt": 0,
+      "invoice_goods_receipt_timestamp_ties": 0
+    },
+    {
+      "creation_year": 2018,
+      "workflow": "3-way match, invoice after GR",
+      "spend_area": "CAPEX & SOCS",
+      "items": 463,
+      "invoice_cancellation_cases": 15,
+      "goods_receipt_reversal_cases": 5,
+      "multiple_goods_receipt_cases": 14,
+      "invoice_without_observed_clear": 151,
+      "first_invoice_before_first_goods_receipt": 0,
+      "invoice_goods_receipt_timestamp_ties": 0
+    },
+    {
+      "creation_year": 2018,
+      "workflow": "3-way match, invoice after GR",
+      "spend_area": "Commodity Resins",
+      "items": 23,
+      "invoice_cancellation_cases": 2,
+      "goods_receipt_reversal_cases": 0,
+      "multiple_goods_receipt_cases": 0,
+      "invoice_without_observed_clear": 0,
+      "first_invoice_before_first_goods_receipt": 0,
+      "invoice_goods_receipt_timestamp_ties": 0
+    },
+    {
+      "creation_year": 2018,
+      "workflow": "3-way match, invoice after GR",
+      "spend_area": "Enterprise Services",
+      "items": 171,
+      "invoice_cancellation_cases": 2,
+      "goods_receipt_reversal_cases": 0,
+      "multiple_goods_receipt_cases": 18,
+      "invoice_without_observed_clear": 31,
+      "first_invoice_before_first_goods_receipt": 0,
+      "invoice_goods_receipt_timestamp_ties": 0
+    },
+    {
+      "creation_year": 2018,
+      "workflow": "3-way match, invoice after GR",
+      "spend_area": "Latex & Monomers",
+      "items": 386,
+      "invoice_cancellation_cases": 53,
+      "goods_receipt_reversal_cases": 4,
+      "multiple_goods_receipt_cases": 8,
+      "invoice_without_observed_clear": 32,
+      "first_invoice_before_first_goods_receipt": 0,
+      "invoice_goods_receipt_timestamp_ties": 0
+    },
+    {
+      "creation_year": 2018,
+      "workflow": "3-way match, invoice after GR",
+      "spend_area": "Logistics",
+      "items": 4602,
+      "invoice_cancellation_cases": 143,
+      "goods_receipt_reversal_cases": 373,
+      "multiple_goods_receipt_cases": 3665,
+      "invoice_without_observed_clear": 207,
+      "first_invoice_before_first_goods_receipt": 0,
+      "invoice_goods_receipt_timestamp_ties": 0
+    },
+    {
+      "creation_year": 2018,
+      "workflow": "3-way match, invoice after GR",
+      "spend_area": "Marketing",
+      "items": 454,
+      "invoice_cancellation_cases": 25,
+      "goods_receipt_reversal_cases": 6,
+      "multiple_goods_receipt_cases": 44,
+      "invoice_without_observed_clear": 110,
+      "first_invoice_before_first_goods_receipt": 0,
+      "invoice_goods_receipt_timestamp_ties": 0
+    },
+    {
+      "creation_year": 2018,
+      "workflow": "3-way match, invoice after GR",
+      "spend_area": "Others",
+      "items": 244,
+      "invoice_cancellation_cases": 9,
+      "goods_receipt_reversal_cases": 7,
+      "multiple_goods_receipt_cases": 33,
+      "invoice_without_observed_clear": 17,
+      "first_invoice_before_first_goods_receipt": 0,
+      "invoice_goods_receipt_timestamp_ties": 0
+    },
+    {
+      "creation_year": 2018,
+      "workflow": "3-way match, invoice after GR",
+      "spend_area": "Packaging",
+      "items": 4332,
+      "invoice_cancellation_cases": 89,
+      "goods_receipt_reversal_cases": 8,
+      "multiple_goods_receipt_cases": 173,
+      "invoice_without_observed_clear": 487,
+      "first_invoice_before_first_goods_receipt": 0,
+      "invoice_goods_receipt_timestamp_ties": 0
+    },
+    {
+      "creation_year": 2018,
+      "workflow": "3-way match, invoice after GR",
+      "spend_area": "Pigments & Colorants",
+      "items": 120,
+      "invoice_cancellation_cases": 4,
+      "goods_receipt_reversal_cases": 7,
+      "multiple_goods_receipt_cases": 8,
+      "invoice_without_observed_clear": 5,
+      "first_invoice_before_first_goods_receipt": 0,
+      "invoice_goods_receipt_timestamp_ties": 0
+    },
+    {
+      "creation_year": 2018,
+      "workflow": "3-way match, invoice after GR",
+      "spend_area": "Real Estate",
+      "items": 1,
+      "invoice_cancellation_cases": 0,
+      "goods_receipt_reversal_cases": 0,
+      "multiple_goods_receipt_cases": 1,
+      "invoice_without_observed_clear": 0,
+      "first_invoice_before_first_goods_receipt": 0,
+      "invoice_goods_receipt_timestamp_ties": 0
+    },
+    {
+      "creation_year": 2018,
+      "workflow": "3-way match, invoice after GR",
+      "spend_area": "Sales",
+      "items": 2610,
+      "invoice_cancellation_cases": 147,
+      "goods_receipt_reversal_cases": 15,
+      "multiple_goods_receipt_cases": 90,
+      "invoice_without_observed_clear": 105,
+      "first_invoice_before_first_goods_receipt": 0,
+      "invoice_goods_receipt_timestamp_ties": 0
+    },
+    {
+      "creation_year": 2018,
+      "workflow": "3-way match, invoice after GR",
+      "spend_area": "Solvents",
+      "items": 38,
+      "invoice_cancellation_cases": 2,
+      "goods_receipt_reversal_cases": 0,
+      "multiple_goods_receipt_cases": 0,
+      "invoice_without_observed_clear": 5,
+      "first_invoice_before_first_goods_receipt": 0,
+      "invoice_goods_receipt_timestamp_ties": 0
+    },
+    {
+      "creation_year": 2018,
+      "workflow": "3-way match, invoice after GR",
+      "spend_area": "Specialty Resins",
+      "items": 89,
+      "invoice_cancellation_cases": 2,
+      "goods_receipt_reversal_cases": 0,
+      "multiple_goods_receipt_cases": 1,
+      "invoice_without_observed_clear": 3,
+      "first_invoice_before_first_goods_receipt": 0,
+      "invoice_goods_receipt_timestamp_ties": 0
+    },
+    {
+      "creation_year": 2018,
+      "workflow": "3-way match, invoice after GR",
+      "spend_area": "Spend Area Unidentified",
+      "items": 25,
+      "invoice_cancellation_cases": 0,
+      "goods_receipt_reversal_cases": 1,
+      "multiple_goods_receipt_cases": 1,
+      "invoice_without_observed_clear": 3,
+      "first_invoice_before_first_goods_receipt": 0,
+      "invoice_goods_receipt_timestamp_ties": 0
+    },
+    {
+      "creation_year": 2018,
+      "workflow": "3-way match, invoice after GR",
+      "spend_area": "Titanium Dioxides",
+      "items": 7,
+      "invoice_cancellation_cases": 1,
+      "goods_receipt_reversal_cases": 1,
+      "multiple_goods_receipt_cases": 0,
+      "invoice_without_observed_clear": 2,
+      "first_invoice_before_first_goods_receipt": 0,
+      "invoice_goods_receipt_timestamp_ties": 0
+    },
+    {
+      "creation_year": 2018,
+      "workflow": "3-way match, invoice after GR",
+      "spend_area": "Trading & End Products",
+      "items": 868,
+      "invoice_cancellation_cases": 56,
+      "goods_receipt_reversal_cases": 1,
+      "multiple_goods_receipt_cases": 132,
+      "invoice_without_observed_clear": 233,
+      "first_invoice_before_first_goods_receipt": 0,
+      "invoice_goods_receipt_timestamp_ties": 0
+    },
+    {
+      "creation_year": 2018,
+      "workflow": "3-way match, invoice after GR",
+      "spend_area": "Workforce Services",
+      "items": 102,
+      "invoice_cancellation_cases": 17,
+      "goods_receipt_reversal_cases": 2,
+      "multiple_goods_receipt_cases": 37,
+      "invoice_without_observed_clear": 4,
+      "first_invoice_before_first_goods_receipt": 0,
+      "invoice_goods_receipt_timestamp_ties": 0
+    },
+    {
+      "creation_year": 2018,
+      "workflow": "3-way match, invoice after GR",
+      "spend_area": null,
+      "items": 294,
+      "invoice_cancellation_cases": 1,
+      "goods_receipt_reversal_cases": 6,
+      "multiple_goods_receipt_cases": 8,
+      "invoice_without_observed_clear": 14,
+      "first_invoice_before_first_goods_receipt": 0,
+      "invoice_goods_receipt_timestamp_ties": 0
+    },
+    {
+      "creation_year": 2018,
+      "workflow": "3-way match, invoice before GR",
+      "spend_area": "Additives",
+      "items": 15496,
+      "invoice_cancellation_cases": 454,
+      "goods_receipt_reversal_cases": 149,
+      "multiple_goods_receipt_cases": 512,
+      "invoice_without_observed_clear": 1815,
+      "first_invoice_before_first_goods_receipt": 1438,
+      "invoice_goods_receipt_timestamp_ties": 0
+    },
+    {
+      "creation_year": 2018,
+      "workflow": "3-way match, invoice before GR",
+      "spend_area": "CAPEX & SOCS",
+      "items": 6262,
+      "invoice_cancellation_cases": 323,
+      "goods_receipt_reversal_cases": 41,
+      "multiple_goods_receipt_cases": 121,
+      "invoice_without_observed_clear": 439,
+      "first_invoice_before_first_goods_receipt": 1249,
+      "invoice_goods_receipt_timestamp_ties": 4
+    },
+    {
+      "creation_year": 2018,
+      "workflow": "3-way match, invoice before GR",
+      "spend_area": "Chemicals & Intermediates",
+      "items": 1,
+      "invoice_cancellation_cases": 0,
+      "goods_receipt_reversal_cases": 0,
+      "multiple_goods_receipt_cases": 0,
+      "invoice_without_observed_clear": 0,
+      "first_invoice_before_first_goods_receipt": 0,
+      "invoice_goods_receipt_timestamp_ties": 0
+    },
+    {
+      "creation_year": 2018,
+      "workflow": "3-way match, invoice before GR",
+      "spend_area": "Commodity Resins",
+      "items": 386,
+      "invoice_cancellation_cases": 10,
+      "goods_receipt_reversal_cases": 1,
+      "multiple_goods_receipt_cases": 3,
+      "invoice_without_observed_clear": 41,
+      "first_invoice_before_first_goods_receipt": 39,
+      "invoice_goods_receipt_timestamp_ties": 0
+    },
+    {
+      "creation_year": 2018,
+      "workflow": "3-way match, invoice before GR",
+      "spend_area": "Enterprise Services",
+      "items": 371,
+      "invoice_cancellation_cases": 9,
+      "goods_receipt_reversal_cases": 0,
+      "multiple_goods_receipt_cases": 7,
+      "invoice_without_observed_clear": 21,
+      "first_invoice_before_first_goods_receipt": 48,
+      "invoice_goods_receipt_timestamp_ties": 0
+    },
+    {
+      "creation_year": 2018,
+      "workflow": "3-way match, invoice before GR",
+      "spend_area": "Latex & Monomers",
+      "items": 3437,
+      "invoice_cancellation_cases": 199,
+      "goods_receipt_reversal_cases": 26,
+      "multiple_goods_receipt_cases": 148,
+      "invoice_without_observed_clear": 418,
+      "first_invoice_before_first_goods_receipt": 444,
+      "invoice_goods_receipt_timestamp_ties": 0
+    },
+    {
+      "creation_year": 2018,
+      "workflow": "3-way match, invoice before GR",
+      "spend_area": "Logistics",
+      "items": 640,
+      "invoice_cancellation_cases": 11,
+      "goods_receipt_reversal_cases": 3,
+      "multiple_goods_receipt_cases": 33,
+      "invoice_without_observed_clear": 40,
+      "first_invoice_before_first_goods_receipt": 8,
+      "invoice_goods_receipt_timestamp_ties": 0
+    },
+    {
+      "creation_year": 2018,
+      "workflow": "3-way match, invoice before GR",
+      "spend_area": "Marketing",
+      "items": 1333,
+      "invoice_cancellation_cases": 36,
+      "goods_receipt_reversal_cases": 9,
+      "multiple_goods_receipt_cases": 59,
+      "invoice_without_observed_clear": 166,
+      "first_invoice_before_first_goods_receipt": 24,
+      "invoice_goods_receipt_timestamp_ties": 0
+    },
+    {
+      "creation_year": 2018,
+      "workflow": "3-way match, invoice before GR",
+      "spend_area": "Others",
+      "items": 2118,
+      "invoice_cancellation_cases": 102,
+      "goods_receipt_reversal_cases": 45,
+      "multiple_goods_receipt_cases": 13,
+      "invoice_without_observed_clear": 145,
+      "first_invoice_before_first_goods_receipt": 250,
+      "invoice_goods_receipt_timestamp_ties": 0
+    },
+    {
+      "creation_year": 2018,
+      "workflow": "3-way match, invoice before GR",
+      "spend_area": "Packaging",
+      "items": 96278,
+      "invoice_cancellation_cases": 1490,
+      "goods_receipt_reversal_cases": 605,
+      "multiple_goods_receipt_cases": 2744,
+      "invoice_without_observed_clear": 15178,
+      "first_invoice_before_first_goods_receipt": 6259,
+      "invoice_goods_receipt_timestamp_ties": 3
+    },
+    {
+      "creation_year": 2018,
+      "workflow": "3-way match, invoice before GR",
+      "spend_area": "Pigments & Colorants",
+      "items": 2305,
+      "invoice_cancellation_cases": 82,
+      "goods_receipt_reversal_cases": 19,
+      "multiple_goods_receipt_cases": 78,
+      "invoice_without_observed_clear": 178,
+      "first_invoice_before_first_goods_receipt": 277,
+      "invoice_goods_receipt_timestamp_ties": 0
+    },
+    {
+      "creation_year": 2018,
+      "workflow": "3-way match, invoice before GR",
+      "spend_area": "Sales",
+      "items": 63041,
+      "invoice_cancellation_cases": 2103,
+      "goods_receipt_reversal_cases": 494,
+      "multiple_goods_receipt_cases": 2274,
+      "invoice_without_observed_clear": 4725,
+      "first_invoice_before_first_goods_receipt": 4742,
+      "invoice_goods_receipt_timestamp_ties": 2
+    },
+    {
+      "creation_year": 2018,
+      "workflow": "3-way match, invoice before GR",
+      "spend_area": "Solvents",
+      "items": 2123,
+      "invoice_cancellation_cases": 122,
+      "goods_receipt_reversal_cases": 13,
+      "multiple_goods_receipt_cases": 26,
+      "invoice_without_observed_clear": 213,
+      "first_invoice_before_first_goods_receipt": 79,
+      "invoice_goods_receipt_timestamp_ties": 0
+    },
+    {
+      "creation_year": 2018,
+      "workflow": "3-way match, invoice before GR",
+      "spend_area": "Specialty Resins",
+      "items": 1859,
+      "invoice_cancellation_cases": 126,
+      "goods_receipt_reversal_cases": 16,
+      "multiple_goods_receipt_cases": 60,
+      "invoice_without_observed_clear": 212,
+      "first_invoice_before_first_goods_receipt": 197,
+      "invoice_goods_receipt_timestamp_ties": 0
+    },
+    {
+      "creation_year": 2018,
+      "workflow": "3-way match, invoice before GR",
+      "spend_area": "Spend Area Unidentified",
+      "items": 11,
+      "invoice_cancellation_cases": 0,
+      "goods_receipt_reversal_cases": 1,
+      "multiple_goods_receipt_cases": 2,
+      "invoice_without_observed_clear": 6,
+      "first_invoice_before_first_goods_receipt": 0,
+      "invoice_goods_receipt_timestamp_ties": 0
+    },
+    {
+      "creation_year": 2018,
+      "workflow": "3-way match, invoice before GR",
+      "spend_area": "Titanium Dioxides",
+      "items": 920,
+      "invoice_cancellation_cases": 52,
+      "goods_receipt_reversal_cases": 11,
+      "multiple_goods_receipt_cases": 16,
+      "invoice_without_observed_clear": 149,
+      "first_invoice_before_first_goods_receipt": 38,
+      "invoice_goods_receipt_timestamp_ties": 0
+    },
+    {
+      "creation_year": 2018,
+      "workflow": "3-way match, invoice before GR",
+      "spend_area": "Trading & End Products",
+      "items": 21419,
+      "invoice_cancellation_cases": 1142,
+      "goods_receipt_reversal_cases": 313,
+      "multiple_goods_receipt_cases": 879,
+      "invoice_without_observed_clear": 1911,
+      "first_invoice_before_first_goods_receipt": 882,
+      "invoice_goods_receipt_timestamp_ties": 2
+    },
+    {
+      "creation_year": 2018,
+      "workflow": "3-way match, invoice before GR",
+      "spend_area": "Workforce Services",
+      "items": 25,
+      "invoice_cancellation_cases": 1,
+      "goods_receipt_reversal_cases": 0,
+      "multiple_goods_receipt_cases": 1,
+      "invoice_without_observed_clear": 3,
+      "first_invoice_before_first_goods_receipt": 2,
+      "invoice_goods_receipt_timestamp_ties": 0
+    },
+    {
+      "creation_year": 2018,
+      "workflow": "3-way match, invoice before GR",
+      "spend_area": null,
+      "items": 2923,
+      "invoice_cancellation_cases": 41,
+      "goods_receipt_reversal_cases": 76,
+      "multiple_goods_receipt_cases": 112,
+      "invoice_without_observed_clear": 584,
+      "first_invoice_before_first_goods_receipt": 380,
+      "invoice_goods_receipt_timestamp_ties": 0
+    },
+    {
+      "creation_year": 2018,
+      "workflow": "Consignment",
+      "spend_area": "Additives",
+      "items": 2466,
+      "invoice_cancellation_cases": 0,
+      "goods_receipt_reversal_cases": 64,
+      "multiple_goods_receipt_cases": 203,
+      "invoice_without_observed_clear": 0,
+      "first_invoice_before_first_goods_receipt": 0,
+      "invoice_goods_receipt_timestamp_ties": 0
+    },
+    {
+      "creation_year": 2018,
+      "workflow": "Consignment",
+      "spend_area": "Latex & Monomers",
+      "items": 1183,
+      "invoice_cancellation_cases": 0,
+      "goods_receipt_reversal_cases": 15,
+      "multiple_goods_receipt_cases": 24,
+      "invoice_without_observed_clear": 0,
+      "first_invoice_before_first_goods_receipt": 0,
+      "invoice_goods_receipt_timestamp_ties": 0
+    },
+    {
+      "creation_year": 2018,
+      "workflow": "Consignment",
+      "spend_area": "Others",
+      "items": 30,
+      "invoice_cancellation_cases": 0,
+      "goods_receipt_reversal_cases": 0,
+      "multiple_goods_receipt_cases": 3,
+      "invoice_without_observed_clear": 0,
+      "first_invoice_before_first_goods_receipt": 0,
+      "invoice_goods_receipt_timestamp_ties": 0
+    },
+    {
+      "creation_year": 2018,
+      "workflow": "Consignment",
+      "spend_area": "Packaging",
+      "items": 8564,
+      "invoice_cancellation_cases": 0,
+      "goods_receipt_reversal_cases": 89,
+      "multiple_goods_receipt_cases": 1062,
+      "invoice_without_observed_clear": 0,
+      "first_invoice_before_first_goods_receipt": 0,
+      "invoice_goods_receipt_timestamp_ties": 0
+    },
+    {
+      "creation_year": 2018,
+      "workflow": "Consignment",
+      "spend_area": "Pigments & Colorants",
+      "items": 165,
+      "invoice_cancellation_cases": 0,
+      "goods_receipt_reversal_cases": 2,
+      "multiple_goods_receipt_cases": 5,
+      "invoice_without_observed_clear": 0,
+      "first_invoice_before_first_goods_receipt": 0,
+      "invoice_goods_receipt_timestamp_ties": 0
+    },
+    {
+      "creation_year": 2018,
+      "workflow": "Consignment",
+      "spend_area": "Sales",
+      "items": 200,
+      "invoice_cancellation_cases": 0,
+      "goods_receipt_reversal_cases": 0,
+      "multiple_goods_receipt_cases": 0,
+      "invoice_without_observed_clear": 0,
+      "first_invoice_before_first_goods_receipt": 0,
+      "invoice_goods_receipt_timestamp_ties": 0
+    },
+    {
+      "creation_year": 2018,
+      "workflow": "Consignment",
+      "spend_area": "Solvents",
+      "items": 466,
+      "invoice_cancellation_cases": 0,
+      "goods_receipt_reversal_cases": 12,
+      "multiple_goods_receipt_cases": 15,
+      "invoice_without_observed_clear": 0,
+      "first_invoice_before_first_goods_receipt": 0,
+      "invoice_goods_receipt_timestamp_ties": 0
+    },
+    {
+      "creation_year": 2018,
+      "workflow": "Consignment",
+      "spend_area": "Specialty Resins",
+      "items": 457,
+      "invoice_cancellation_cases": 0,
+      "goods_receipt_reversal_cases": 9,
+      "multiple_goods_receipt_cases": 14,
+      "invoice_without_observed_clear": 0,
+      "first_invoice_before_first_goods_receipt": 0,
+      "invoice_goods_receipt_timestamp_ties": 0
+    },
+    {
+      "creation_year": 2018,
+      "workflow": "Consignment",
+      "spend_area": "Titanium Dioxides",
+      "items": 936,
+      "invoice_cancellation_cases": 0,
+      "goods_receipt_reversal_cases": 15,
+      "multiple_goods_receipt_cases": 15,
+      "invoice_without_observed_clear": 0,
+      "first_invoice_before_first_goods_receipt": 0,
+      "invoice_goods_receipt_timestamp_ties": 0
+    },
+    {
+      "creation_year": 2018,
+      "workflow": "Consignment",
+      "spend_area": "Trading & End Products",
+      "items": 4,
+      "invoice_cancellation_cases": 0,
+      "goods_receipt_reversal_cases": 0,
+      "multiple_goods_receipt_cases": 1,
+      "invoice_without_observed_clear": 0,
+      "first_invoice_before_first_goods_receipt": 0,
+      "invoice_goods_receipt_timestamp_ties": 0
+    },
+    {
+      "creation_year": 2018,
+      "workflow": "Consignment",
+      "spend_area": null,
+      "items": 24,
+      "invoice_cancellation_cases": 0,
+      "goods_receipt_reversal_cases": 0,
+      "multiple_goods_receipt_cases": 2,
+      "invoice_without_observed_clear": 0,
+      "first_invoice_before_first_goods_receipt": 0,
+      "invoice_goods_receipt_timestamp_ties": 0
+    },
+    {
+      "creation_year": 2019,
+      "workflow": "2-way match",
+      "spend_area": "CAPEX & SOCS",
+      "items": 20,
+      "invoice_cancellation_cases": 0,
+      "goods_receipt_reversal_cases": 0,
+      "multiple_goods_receipt_cases": 0,
+      "invoice_without_observed_clear": 4,
+      "first_invoice_before_first_goods_receipt": 0,
+      "invoice_goods_receipt_timestamp_ties": 0
+    },
+    {
+      "creation_year": 2019,
+      "workflow": "2-way match",
+      "spend_area": "Energy",
+      "items": 2,
+      "invoice_cancellation_cases": 0,
+      "goods_receipt_reversal_cases": 0,
+      "multiple_goods_receipt_cases": 0,
+      "invoice_without_observed_clear": 0,
+      "first_invoice_before_first_goods_receipt": 0,
+      "invoice_goods_receipt_timestamp_ties": 0
+    },
+    {
+      "creation_year": 2019,
+      "workflow": "2-way match",
+      "spend_area": "Enterprise Services",
+      "items": 66,
+      "invoice_cancellation_cases": 0,
+      "goods_receipt_reversal_cases": 0,
+      "multiple_goods_receipt_cases": 0,
+      "invoice_without_observed_clear": 5,
+      "first_invoice_before_first_goods_receipt": 0,
+      "invoice_goods_receipt_timestamp_ties": 0
+    },
+    {
+      "creation_year": 2019,
+      "workflow": "2-way match",
+      "spend_area": "Others",
+      "items": 17,
+      "invoice_cancellation_cases": 0,
+      "goods_receipt_reversal_cases": 0,
+      "multiple_goods_receipt_cases": 0,
+      "invoice_without_observed_clear": 2,
+      "first_invoice_before_first_goods_receipt": 0,
+      "invoice_goods_receipt_timestamp_ties": 0
+    },
+    {
+      "creation_year": 2019,
+      "workflow": "2-way match",
+      "spend_area": "Real Estate",
+      "items": 178,
+      "invoice_cancellation_cases": 0,
+      "goods_receipt_reversal_cases": 0,
+      "multiple_goods_receipt_cases": 0,
+      "invoice_without_observed_clear": 27,
+      "first_invoice_before_first_goods_receipt": 0,
+      "invoice_goods_receipt_timestamp_ties": 0
+    },
+    {
+      "creation_year": 2019,
+      "workflow": "2-way match",
+      "spend_area": "Workforce Services",
+      "items": 1,
+      "invoice_cancellation_cases": 0,
+      "goods_receipt_reversal_cases": 0,
+      "multiple_goods_receipt_cases": 0,
+      "invoice_without_observed_clear": 0,
+      "first_invoice_before_first_goods_receipt": 0,
+      "invoice_goods_receipt_timestamp_ties": 0
+    },
+    {
+      "creation_year": 2019,
+      "workflow": "2-way match",
+      "spend_area": null,
+      "items": 31,
+      "invoice_cancellation_cases": 0,
+      "goods_receipt_reversal_cases": 0,
+      "multiple_goods_receipt_cases": 0,
+      "invoice_without_observed_clear": 6,
+      "first_invoice_before_first_goods_receipt": 0,
+      "invoice_goods_receipt_timestamp_ties": 0
+    },
+    {
+      "creation_year": 2019,
+      "workflow": "3-way match, invoice after GR",
+      "spend_area": null,
+      "items": 2,
+      "invoice_cancellation_cases": 0,
+      "goods_receipt_reversal_cases": 0,
+      "multiple_goods_receipt_cases": 0,
+      "invoice_without_observed_clear": 0,
+      "first_invoice_before_first_goods_receipt": 0,
+      "invoice_goods_receipt_timestamp_ties": 0
+    },
+    {
+      "creation_year": 2019,
+      "workflow": "3-way match, invoice before GR",
+      "spend_area": "Additives",
+      "items": 5,
+      "invoice_cancellation_cases": 0,
+      "goods_receipt_reversal_cases": 0,
+      "multiple_goods_receipt_cases": 0,
+      "invoice_without_observed_clear": 0,
+      "first_invoice_before_first_goods_receipt": 0,
+      "invoice_goods_receipt_timestamp_ties": 0
+    },
+    {
+      "creation_year": 2019,
+      "workflow": "3-way match, invoice before GR",
+      "spend_area": "Marketing",
+      "items": 4,
+      "invoice_cancellation_cases": 0,
+      "goods_receipt_reversal_cases": 0,
+      "multiple_goods_receipt_cases": 0,
+      "invoice_without_observed_clear": 0,
+      "first_invoice_before_first_goods_receipt": 0,
+      "invoice_goods_receipt_timestamp_ties": 0
+    },
+    {
+      "creation_year": 2019,
+      "workflow": "3-way match, invoice before GR",
+      "spend_area": "Others",
+      "items": 2,
+      "invoice_cancellation_cases": 0,
+      "goods_receipt_reversal_cases": 0,
+      "multiple_goods_receipt_cases": 0,
+      "invoice_without_observed_clear": 0,
+      "first_invoice_before_first_goods_receipt": 0,
+      "invoice_goods_receipt_timestamp_ties": 0
+    },
+    {
+      "creation_year": 2019,
+      "workflow": "3-way match, invoice before GR",
+      "spend_area": "Packaging",
+      "items": 25,
+      "invoice_cancellation_cases": 0,
+      "goods_receipt_reversal_cases": 1,
+      "multiple_goods_receipt_cases": 0,
+      "invoice_without_observed_clear": 3,
+      "first_invoice_before_first_goods_receipt": 0,
+      "invoice_goods_receipt_timestamp_ties": 0
+    },
+    {
+      "creation_year": 2019,
+      "workflow": "3-way match, invoice before GR",
+      "spend_area": "Pigments & Colorants",
+      "items": 1,
+      "invoice_cancellation_cases": 0,
+      "goods_receipt_reversal_cases": 0,
+      "multiple_goods_receipt_cases": 0,
+      "invoice_without_observed_clear": 0,
+      "first_invoice_before_first_goods_receipt": 0,
+      "invoice_goods_receipt_timestamp_ties": 0
+    },
+    {
+      "creation_year": 2019,
+      "workflow": "3-way match, invoice before GR",
+      "spend_area": "Sales",
+      "items": 7,
+      "invoice_cancellation_cases": 0,
+      "goods_receipt_reversal_cases": 0,
+      "multiple_goods_receipt_cases": 1,
+      "invoice_without_observed_clear": 1,
+      "first_invoice_before_first_goods_receipt": 0,
+      "invoice_goods_receipt_timestamp_ties": 0
+    },
+    {
+      "creation_year": 2019,
+      "workflow": "3-way match, invoice before GR",
+      "spend_area": "Solvents",
+      "items": 2,
+      "invoice_cancellation_cases": 0,
+      "goods_receipt_reversal_cases": 0,
+      "multiple_goods_receipt_cases": 0,
+      "invoice_without_observed_clear": 0,
+      "first_invoice_before_first_goods_receipt": 0,
+      "invoice_goods_receipt_timestamp_ties": 0
+    },
+    {
+      "creation_year": 2019,
+      "workflow": "3-way match, invoice before GR",
+      "spend_area": "Specialty Resins",
+      "items": 1,
+      "invoice_cancellation_cases": 0,
+      "goods_receipt_reversal_cases": 0,
+      "multiple_goods_receipt_cases": 0,
+      "invoice_without_observed_clear": 0,
+      "first_invoice_before_first_goods_receipt": 0,
+      "invoice_goods_receipt_timestamp_ties": 0
+    },
+    {
+      "creation_year": 2019,
+      "workflow": "3-way match, invoice before GR",
+      "spend_area": "Trading & End Products",
+      "items": 1,
+      "invoice_cancellation_cases": 0,
+      "goods_receipt_reversal_cases": 1,
+      "multiple_goods_receipt_cases": 0,
+      "invoice_without_observed_clear": 0,
+      "first_invoice_before_first_goods_receipt": 0,
+      "invoice_goods_receipt_timestamp_ties": 0
+    },
+    {
+      "creation_year": 2019,
+      "workflow": "3-way match, invoice before GR",
+      "spend_area": null,
+      "items": 14,
+      "invoice_cancellation_cases": 0,
+      "goods_receipt_reversal_cases": 0,
+      "multiple_goods_receipt_cases": 0,
+      "invoice_without_observed_clear": 0,
+      "first_invoice_before_first_goods_receipt": 0,
+      "invoice_goods_receipt_timestamp_ties": 0
+    },
+    {
+      "creation_year": 2019,
+      "workflow": "Consignment",
+      "spend_area": "Latex & Monomers",
+      "items": 1,
+      "invoice_cancellation_cases": 0,
+      "goods_receipt_reversal_cases": 0,
+      "multiple_goods_receipt_cases": 0,
+      "invoice_without_observed_clear": 0,
+      "first_invoice_before_first_goods_receipt": 0,
+      "invoice_goods_receipt_timestamp_ties": 0
+    },
+    {
+      "creation_year": 2019,
+      "workflow": "Consignment",
+      "spend_area": "Pigments & Colorants",
+      "items": 2,
+      "invoice_cancellation_cases": 0,
+      "goods_receipt_reversal_cases": 0,
+      "multiple_goods_receipt_cases": 0,
+      "invoice_without_observed_clear": 0,
+      "first_invoice_before_first_goods_receipt": 0,
+      "invoice_goods_receipt_timestamp_ties": 0
+    }
+  ],
+  "activity_counts": [
+    {
+      "activity": "Record Goods Receipt",
+      "events": 314097
+    },
+    {
+      "activity": "Create Purchase Order Item",
+      "events": 251734
+    },
+    {
+      "activity": "Record Invoice Receipt",
+      "events": 228760
+    },
+    {
+      "activity": "Vendor creates invoice",
+      "events": 219919
+    },
+    {
+      "activity": "Clear Invoice",
+      "events": 194393
+    },
+    {
+      "activity": "Record Service Entry Sheet",
+      "events": 164975
+    },
+    {
+      "activity": "Remove Payment Block",
+      "events": 57136
+    },
+    {
+      "activity": "Create Purchase Requisition Item",
+      "events": 46592
+    },
+    {
+      "activity": "Receive Order Confirmation",
+      "events": 32065
+    },
+    {
+      "activity": "Change Quantity",
+      "events": 21449
+    },
+    {
+      "activity": "Change Price",
+      "events": 12423
+    },
+    {
+      "activity": "Delete Purchase Order Item",
+      "events": 8875
+    },
+    {
+      "activity": "Change Approval for Purchase Order",
+      "events": 7541
+    },
+    {
+      "activity": "Cancel Invoice Receipt",
+      "events": 7096
+    },
+    {
+      "activity": "Vendor creates debit memo",
+      "events": 6255
+    },
+    {
+      "activity": "Change Delivery Indicator",
+      "events": 3289
+    },
+    {
+      "activity": "Cancel Goods Receipt",
+      "events": 3096
+    },
+    {
+      "activity": "SRM: In Transfer to Execution Syst.",
+      "events": 1765
+    },
+    {
+      "activity": "SRM: Created",
+      "events": 1628
+    },
+    {
+      "activity": "SRM: Complete",
+      "events": 1628
+    },
+    {
+      "activity": "SRM: Ordered",
+      "events": 1628
+    },
+    {
+      "activity": "SRM: Document Completed",
+      "events": 1628
+    },
+    {
+      "activity": "SRM: Awaiting Approval",
+      "events": 1628
+    },
+    {
+      "activity": "Release Purchase Order",
+      "events": 1610
+    },
+    {
+      "activity": "SRM: Change was Transmitted",
+      "events": 1440
+    },
+    {
+      "activity": "Reactivate Purchase Order Item",
+      "events": 543
+    },
+    {
+      "activity": "Block Purchase Order Item",
+      "events": 514
+    },
+    {
+      "activity": "Cancel Subsequent Invoice",
+      "events": 491
+    },
+    {
+      "activity": "Release Purchase Requisition",
+      "events": 467
+    },
+    {
+      "activity": "Change Storage Location",
+      "events": 415
+    },
+    {
+      "activity": "Update Order Confirmation",
+      "events": 244
+    },
+    {
+      "activity": "SRM: Deleted",
+      "events": 188
+    },
+    {
+      "activity": "Record Subsequent Invoice",
+      "events": 167
+    },
+    {
+      "activity": "Set Payment Block",
+      "events": 124
+    },
+    {
+      "activity": "SRM: Transfer Failed (E.Sys.)",
+      "events": 45
+    },
+    {
+      "activity": "Change Currency",
+      "events": 35
+    },
+    {
+      "activity": "Change Final Invoice Indicator",
+      "events": 11
+    },
+    {
+      "activity": "SRM: Transaction Completed",
+      "events": 8
+    },
+    {
+      "activity": "Change payment term",
+      "events": 7
+    },
+    {
+      "activity": "SRM: Held",
+      "events": 6
+    },
+    {
+      "activity": "SRM: Incomplete",
+      "events": 6
+    },
+    {
+      "activity": "Change Rejection Indicator",
+      "events": 2
+    }
+  ],
+  "columns": [
+    {
+      "column": "event_id",
+      "rows": 1595923,
+      "missing": 0,
+      "missing_pct": 0.0
+    },
+    {
+      "column": "case_id",
+      "rows": 1595923,
+      "missing": 0,
+      "missing_pct": 0.0
+    },
+    {
+      "column": "purchase_document",
+      "rows": 1595923,
+      "missing": 0,
+      "missing_pct": 0.0
+    },
+    {
+      "column": "item_id",
+      "rows": 1595923,
+      "missing": 0,
+      "missing_pct": 0.0
+    },
+    {
+      "column": "company",
+      "rows": 1595923,
+      "missing": 0,
+      "missing_pct": 0.0
+    },
+    {
+      "column": "vendor",
+      "rows": 1595923,
+      "missing": 0,
+      "missing_pct": 0.0
+    },
+    {
+      "column": "document_type",
+      "rows": 1595923,
+      "missing": 0,
+      "missing_pct": 0.0
+    },
+    {
+      "column": "item_type",
+      "rows": 1595923,
+      "missing": 0,
+      "missing_pct": 0.0
+    },
+    {
+      "column": "workflow",
+      "rows": 1595923,
+      "missing": 0,
+      "missing_pct": 0.0
+    },
+    {
+      "column": "spend_area",
+      "rows": 1595923,
+      "missing": 16294,
+      "missing_pct": 1.021
+    },
+    {
+      "column": "sub_spend_area",
+      "rows": 1595923,
+      "missing": 16294,
+      "missing_pct": 1.021
+    },
+    {
+      "column": "spend_classification",
+      "rows": 1595923,
+      "missing": 16294,
+      "missing_pct": 1.021
+    },
+    {
+      "column": "source_system",
+      "rows": 1595923,
+      "missing": 0,
+      "missing_pct": 0.0
+    },
+    {
+      "column": "document_category",
+      "rows": 1595923,
+      "missing": 0,
+      "missing_pct": 0.0
+    },
+    {
+      "column": "gr_based_invoice",
+      "rows": 1595923,
+      "missing": 0,
+      "missing_pct": 0.0
+    },
+    {
+      "column": "goods_receipt_required",
+      "rows": 1595923,
+      "missing": 0,
+      "missing_pct": 0.0
+    },
+    {
+      "column": "activity",
+      "rows": 1595923,
+      "missing": 0,
+      "missing_pct": 0.0
+    },
+    {
+      "column": "cumulative_anonymized_eur",
+      "rows": 1595923,
+      "missing": 0,
+      "missing_pct": 0.0
+    },
+    {
+      "column": "timestamp_raw",
+      "rows": 1595923,
+      "missing": 0,
+      "missing_pct": 0.0
+    }
+  ],
+  "limitations": [
+    "Cumulative net worth has anonymized scaling; not actual paid amounts. No invoice-to-receipt monetary reconciliation attempted.",
+    "Invoice before GR is permitted in some workflows. Repeated receipts are not necessarily errors.",
+    "A missing clear event is incomplete observation, not confirmed nonpayment. Tied event timestamps have no established ordering.",
+    "Workflow and spend cohorts use creation-event attributes; flagged case attribute variation needs review. Pre-creation events can include legitimate requisitions.",
+    "Case-level counts are descriptive candidate outcomes, not labeled training examples; censoring, decision time and exclusions belong to Phase 3.",
+    "No contractual delivery deadline is supplied. Do not call these procurement shipment delays.",
+    "Derived events remove vendor name and user/resource identifiers. Anonymized case/vendor IDs retained only for local audit and future grouping.",
+    "These results represent the source company only, not all private-sector procurement."
+  ],
+  "independent_csv_records": 1595923,
+  "malformed_csv_records": 0,
+  "dataset": "BPI Challenge 2019",
+  "release": "official 2019 challenge CSV",
+  "doi": "10.4121/uuid:d06aff4b-79f0-45e6-8ec8-e19730c248f1",
+  "license": "CC BY 4.0",
+  "processed_at_utc": "2026-12-21T18:18:32.354121+00:00",
+  "source": {
+    "filename": "BPIChallenge2019CSV.zip",
+    "source_url": "https://icpmconference.org/wp-content/uploads/BPIChallenge2019CSV.zip",
+    "bytes": 36720297,
+    "sha256": "372b5a15c30f4a21b370db25b1912cc60ad1104d4198cfd34f8aecb2f4c2425a",
+    "verified_at_utc": "2026-12-21T18:18:32.395480+00:00",
+    "local_file_mtime_utc": "2026-12-21T18:12:37.803620+00:00",
+    "checksum_algorithm": "sha256",
+    "expected_checksum": "372b5a15c30f4a21b370db25b1912cc60ad1104d4198cfd34f8aecb2f4c2425a"
+  },
+  "extracted_csv_sha256": "7d592fb425690d13011d1b874fe2af63f61a66acfc368ecf87b4ed266e6cdb00",
+  "raw_column_names": [
+    "eventID ",
+    "case Spend area text",
+    "case Company",
+    "case Document Type",
+    "case Sub spend area text",
+    "case Purchasing Document",
+    "case Purch. Doc. Category name",
+    "case Vendor",
+    "case Item Type",
+    "case Item Category",
+    "case Spend classification text",
+    "case Source",
+    "case Name",
+    "case GR-Based Inv. Verif.",
+    "case Item",
+    "case concept:name",
+    "case Goods Receipt",
+    "event User",
+    "event org:resource",
+    "event concept:name",
+    "event Cumulative net worth (EUR)",
+    "event time:timestamp"
+  ],
+  "source_encoding": "Windows-1252",
+  "memory_limit_gb": 2,
+  "threads": 2
+}
